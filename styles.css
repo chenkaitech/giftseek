@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f4e8;
+  --card: #fffdf6;
+  --green: #194c3b;
+  --ink: #21382f;
+  --berry: #a02d38;
+  --line: #ddcfb6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 system-ui, sans-serif; }
+[data-language="en"] [lang="zh-Hans"], [data-language="zh-Hans"] [lang="en"] { display: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--green); text-underline-offset: .22em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; }
+.wrap { width: min(1080px, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.bar, .site-footer .wrap { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-size: 1.2rem; font-weight: 800; }
+.brand img { border-radius: 9px; }
+nav, .languages { display: flex; align-items: center; gap: 1.2rem; }
+nav a { font-size: .95rem; font-weight: 650; text-decoration: none; }
+.languages { gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; }
+.languages button { min-width: 42px; min-height: 36px; border: 0; border-radius: 999px; background: none; color: var(--green); font: inherit; font-weight: 650; cursor: pointer; }
+.languages [aria-pressed="true"] { background: var(--green); color: white; }
+.hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 8vw, 7rem); }
+.platform { font-size: .93rem; color: var(--green); font-weight: 650; }
+h1, h2 { font-family: ui-serif, Georgia, serif; color: var(--green); line-height: 1.06; margin: 0 0 .85em; }
+h1 { font-size: clamp(3rem, 6.9vw, 5.2rem); letter-spacing: -.047em; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; }
+h3 { margin: 0 0 .45rem; color: var(--green); font-size: 1.25rem; }
+.intro { max-width: 35rem; font-size: 1.19rem; }
+.action { display: inline-flex; align-items: center; min-height: 48px; padding: .65rem 1.2rem; color: white; background: var(--berry); text-decoration: none; border-radius: 999px; font-weight: 700; }
+.hero-art { margin: 0; border: 1px solid var(--line); border-radius: 2rem; overflow: hidden; box-shadow: 0 15px 44px #49382325; }
+.hero-art img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 52%; }
+.section { padding-block: clamp(2.75rem, 6vw, 5rem); scroll-margin-top: 1rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.steps li, .info article { padding: 1.1rem; border-radius: 1.2rem; background: var(--card); border: 1px solid var(--line); }
+.steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .8rem; margin-bottom: 1rem; }
+.steps p, .info p { margin: .45rem 0; }
+.quiet { background: #e8efe2; }
+.feature { display: grid; grid-template-columns: minmax(170px, 1fr) 1.6fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.feature img { border-radius: 1.2rem; }
+.screenshots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 3vw, 2rem); }
+.screenshots figure { margin: 0; }
+.screenshots img { width: 100%; border: 1px solid var(--line); border-radius: clamp(.6rem, 3vw, 1.5rem); }
+.screenshots figcaption { margin-top: .55rem; color: var(--green); font-weight: 650; }
+.info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.1rem; }
+.info article { padding: clamp(1.3rem, 3.5vw, 2.5rem); scroll-margin-top: 1rem; }
+.site-footer { border-top: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .wrap { width: min(calc(100% - 2rem), 500px); }
+  .bar { column-gap: .55rem; }
+  nav { order: 3; width: 100%; justify-content: space-between; }
+  .hero, .steps, .info, .feature { grid-template-columns: 1fr; }
+  .hero { padding-block: 2.75rem; }
+  .hero-art img { aspect-ratio: 5 / 4; }
+  .feature img { max-width: 14rem; }
+  h1 { letter-spacing: -.033em; }
+}
